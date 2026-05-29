@@ -1,0 +1,100 @@
+<div style="min-height: 100vh; background: #f3f4f6; display: table; width: 100%;">
+
+  <div style="display: table-cell; vertical-align: middle; text-align: center;">
+
+    <!-- CARD -->
+    <div style="
+      width: 360px;
+      margin: 0 auto;
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: transform 0.2s ease;
+    "
+    onmouseover="this.style.transform='scale(1.03)'"
+    onmouseout="this.style.transform='scale(1)'"
+    >
+
+      <!-- TITLE -->
+      <div style="text-align:center; margin-bottom: 24px;">
+        <h1 style="font-size: 28px; color: #2563eb; font-weight: bold;">
+          TicketFlow
+        </h1>
+
+        <p style="color: #6b7280; font-size: 14px;">
+          Create your account
+        </p>
+      </div>
+
+      <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 20px; text-align:center;">
+        Sign Up
+      </h2>
+
+      <%= form_for(resource,
+        as: resource_name,
+        url: registration_path(resource_name)) do |f| %>
+
+        <!-- EMAIL -->
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-size: 13px; margin-bottom:6px;">
+            Email
+          </label>
+
+          <%= f.email_field :email,
+            style: "width:100%; padding:10px; border:1px solid #ccc; border-radius:10px;" %>
+        </div>
+
+        <!-- PASSWORD -->
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-size: 13px; margin-bottom:6px;">
+            Password
+          </label>
+
+          <%= f.password_field :password,
+            style: "width:100%; padding:10px; border:1px solid #ccc; border-radius:10px;" %>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div style="margin-bottom: 20px;">
+          <label style="display:block; font-size: 13px; margin-bottom:6px;">
+            Confirm Password
+          </label>
+
+          <%= f.password_field :password_confirmation,
+            style: "width:100%; padding:10px; border:1px solid #ccc; border-radius:10px;" %>
+        </div>
+
+        <!-- BUTTON -->
+        <div style="text-align:center;">
+          <%= f.submit "Create Account",
+            style: "
+              background:#2563eb;
+              color:white;
+              padding:10px 20px;
+              border:none;
+              border-radius:10px;
+              cursor:pointer;
+              min-width:140px;
+              transition: transform 0.2s ease, background 0.2s ease;
+            ",
+            onmouseover: "this.style.transform='scale(1.08)'; this.style.background='#1d4ed8';",
+            onmouseout: "this.style.transform='scale(1)'; this.style.background='#2563eb';"
+          %>
+        </div>
+
+      <% end %>
+
+      <!-- LINKS -->
+      <div style="margin-top:20px; text-align:center; font-size:13px;">
+        <%= link_to "Already have an account? Sign in",
+          new_session_path(resource_name),
+          style: "color:#2563eb;" %>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

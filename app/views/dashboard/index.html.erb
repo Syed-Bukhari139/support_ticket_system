@@ -1,0 +1,93 @@
+<div class="mb-8">
+
+  <h1 class="text-4xl font-bold text-gray-800 mb-8">
+    Dashboard
+  </h1>
+
+  <!-- STATS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+    <!-- TOTAL -->
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <p class="text-gray-500 text-lg">
+        Total
+      </p>
+
+      <h2 class="text-4xl font-bold text-blue-600 mt-2">
+        <%= @total_tickets %>
+      </h2>
+    </div>
+
+    <!-- OPEN -->
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <p class="text-gray-500 text-lg">
+        Open
+      </p>
+
+      <h2 class="text-4xl font-bold text-green-600 mt-2">
+        <%= @open_tickets %>
+      </h2>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <p class="text-gray-500 text-lg">
+        In Progress
+      </p>
+
+      <h2 class="text-4xl font-bold text-yellow-500 mt-2">
+        <%= @in_progress_tickets %>
+      </h2>
+    </div>
+
+    <!-- CLOSED -->
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <p class="text-gray-500 text-lg">
+        Closed
+      </p>
+
+      <h2 class="text-4xl font-bold text-red-500 mt-2">
+        <%= @closed_tickets %>
+      </h2>
+    </div>
+
+  </div>
+
+  <!-- RECENT TICKETS -->
+  <div>
+
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+      Recent Tickets
+    </h2>
+
+    <div class="space-y-4">
+
+      <% @recent_tickets.each do |ticket| %>
+
+        <div class="bg-white p-5 rounded-2xl shadow flex justify-between items-center">
+
+          <div>
+
+            <h3 class="text-xl font-semibold text-gray-800">
+              <%= ticket.title %>
+            </h3>
+
+            <p class="text-gray-500 mt-1">
+              <%= ticket.status %> • <%= ticket.priority %>
+            </p>
+
+          </div>
+
+          <%= link_to "View",
+              ticket_path(ticket),
+              class: "text-blue-600 font-semibold hover:underline" %>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>

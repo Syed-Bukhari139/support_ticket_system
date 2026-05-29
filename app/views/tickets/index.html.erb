@@ -1,0 +1,137 @@
+<div class="flex justify-between items-center mb-6">
+
+  <h1 class="text-2xl font-bold text-gray-800">
+    My Tickets
+  </h1>
+
+  <%= link_to "New Ticket",
+      new_ticket_path,
+      class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+
+</div>
+
+<!-- FILTER BAR -->
+<div class="bg-white p-4 rounded-lg shadow mb-6 flex flex-wrap gap-3 items-center">
+
+  <%= form_with url: tickets_path,
+      method: :get,
+      class: "flex flex-wrap gap-3 items-center" do %>
+
+    <%= text_field_tag :search,
+        params[:search],
+        placeholder: "Search tickets...",
+        class: "border p-2 rounded w-48" %>
+
+    <%= select_tag :status,
+        options_for_select(
+          ["Open", "In Progress", "Closed"],
+          params[:status]
+        ),
+        include_blank: "All Status",
+        class: "border p-2 rounded" %>
+
+    <%= select_tag :priority,
+        options_for_select(
+          ["High", "Medium", "Low"],
+          params[:priority]
+        ),
+        include_blank: "All Priority",
+        class: "border p-2 rounded" %>
+
+    <%= submit_tag "Filter",
+        class: "bg-gray-800 text-white px-4 py-2 rounded hover:bg-black" %>
+
+  <% end %>
+
+  <%= link_to "Reset Filters",
+      tickets_path,
+      class: "text-blue-600 hover:underline ml-auto" %>
+
+</div>
+
+<!-- TICKETS GRID -->
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+  <% @tickets.each do |ticket| %>
+
+    <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+
+      <!-- TITLE -->
+      <h2 class="text-lg font-bold text-gray-800 mb-2">
+        <%= ticket.title %>
+      </h2>
+
+      <!-- DESCRIPTION -->
+      <p class="text-sm text-gray-600 mb-3">
+        <%= truncate(ticket.description, length: 100) %>
+      </p>
+
+      <!-- BADGES -->
+      <div class="flex flex-wrap gap-2 mb-4">
+
+        <!-- STATUS -->
+        <span class="px-2 py-1 text-xs rounded
+          <%= ticket.status == 'Open' ? 'bg-green-500 text-white' :
+              ticket.status == 'In Progress' ? 'bg-blue-500 text-white' :
+              'bg-red-500 text-white' %>">
+
+          <%= ticket.status %>
+
+        </span>
+
+        <!-- PRIORITY -->
+        <span class="px-2 py-1 text-xs rounded
+          <%= ticket.priority == 'High' ? 'bg-red-600 text-white' :
+              ticket.priority == 'Medium' ? 'bg-yellow-500 text-black' :
+              'bg-green-500 text-white' %>">
+
+          <%= ticket.priority %>
+
+        </span>
+
+        <!-- UNREAD COMMENTS -->
+        <% unread_count = ticket.unread_comments_count(current_user) %>
+
+        <% if unread_count > 0 %>
+
+          <span class="px-2 py-1 text-xs rounded bg-purple-600 text-white">
+
+            <%= unread_count %> Unread
+
+          </span>
+
+        <% end %>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="flex justify-between items-center text-sm">
+
+        <%= link_to "Show",
+            ticket_path(ticket),
+            class: "text-blue-600 hover:underline" %>
+
+        <%= link_to "Edit",
+            edit_ticket_path(ticket),
+            class: "text-green-600 hover:underline" %>
+
+        <%= link_to "Delete",
+            ticket_path(ticket),
+            data: {
+              turbo_method: :delete,
+              turbo_confirm: "Are you sure?"
+            },
+            class: "text-red-600 hover:underline" %>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+</div>
+
+<!-- PAGINATION -->
+<div class="mt-8 flex justify-center">
+  <%= paginate @tickets %>
+</div>

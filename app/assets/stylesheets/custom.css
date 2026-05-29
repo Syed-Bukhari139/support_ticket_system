@@ -1,0 +1,113 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  margin: 0;
+  color: #2c3e50;
+}
+
+/* NAVBAR */
+nav {
+  background: #2c3e50;
+  padding: 12px 20px;
+  color: white;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* PAGE WRAPPER */
+.container {
+  padding: 25px;
+}
+
+/* CARD STYLE (Tickets) */
+.card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* BADGES BASE */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* STATUS COLORS */
+.badge-open {
+  background: #2ecc71;
+}
+
+.badge-progress {
+  background: #3498db;
+}
+
+.badge-closed {
+  background: #e74c3c;
+}
+
+/* PRIORITY COLORS */
+.badge-low {
+  background: #27ae60;
+}
+
+.badge-medium {
+  background: #f39c12;
+}
+
+.badge-high {
+  background: #c0392b;
+}
+
+/* BUTTON STYLE (optional improvement) */
+button,
+input[type="submit"] {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: #1a252f;
+}
+
+/* INPUTS */
+input[type="text"],
+select,
+textarea {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 4px 0;
+  width: auto;
+}
+
+/* LINKS */
+a {
+  transition: 0.2s ease;
+}

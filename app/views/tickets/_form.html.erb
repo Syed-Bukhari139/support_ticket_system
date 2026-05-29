@@ -1,0 +1,99 @@
+<%= form_with(model: ticket, class: "space-y-4") do |f| %>
+
+  <!-- VALIDATION ERRORS -->
+  <% if ticket.errors.any? %>
+
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+
+      <h2 class="font-bold mb-2">
+        <%= pluralize(ticket.errors.count, "error") %>
+        prevented this ticket from being saved:
+      </h2>
+
+      <ul class="list-disc ml-5">
+
+        <% ticket.errors.full_messages.each do |message| %>
+
+          <li><%= message %></li>
+
+        <% end %>
+
+      </ul>
+
+    </div>
+
+  <% end %>
+
+  <!-- TITLE -->
+  <div>
+
+    <%= f.label :title,
+        class: "block font-medium" %>
+
+    <%= f.text_field :title,
+        class: "w-full border p-2 rounded" %>
+
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div>
+
+    <%= f.label :description,
+        class: "block font-medium" %>
+
+    <%= f.text_area :description,
+        class: "w-full border p-2 rounded" %>
+
+  </div>
+
+  <!-- ONLY SUPPORT CAN CHANGE STATUS -->
+  <% if current_user.support? %>
+
+    <div>
+
+      <%= f.label :status,
+          class: "block font-medium" %>
+
+      <%= f.select :status,
+          ["Open", "In Progress", "Closed"],
+          {},
+          class: "w-full border p-2 rounded" %>
+
+    </div>
+
+  <% end %>
+
+  <!-- PRIORITY -->
+  <div>
+
+    <%= f.label :priority,
+        class: "block font-medium" %>
+
+    <%= f.select :priority,
+        ["Low", "Medium", "High"],
+        {},
+        class: "w-full border p-2 rounded" %>
+
+  </div>
+
+  <!-- ONLY SUPPORT CAN ASSIGN -->
+  <% if current_user.support? %>
+
+    <div>
+
+      <%= f.label :assigned_to,
+          class: "block font-medium" %>
+
+      <%= f.select :assigned_to,
+          User.where(role: "support").map { |u| [u.email, u.id] },
+          {},
+          class: "w-full border p-2 rounded" %>
+
+    </div>
+
+  <% end %>
+
+  <!-- SUBMIT -->
+  <%= f.submit class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+
+<% end %>
